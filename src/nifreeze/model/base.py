@@ -171,6 +171,8 @@ class BaseModel(ABC):
         ),
     }
 
+    _locked_fit: np.ndarray | bool | None
+
     def __init__(self, dataset: BaseDataset[Any], **kwargs: Any) -> None:
         """Base initialization."""
 

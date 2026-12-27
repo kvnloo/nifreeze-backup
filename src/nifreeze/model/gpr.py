@@ -262,7 +262,7 @@ class DiffusionGPR(GaussianProcessRegressor):
                 if eval_gradient:
                     value, gradient = obj_func(theta, eval_gradient)
                     return value * scale, gradient * scale
-                return obj_func(theta, eval_gradient) * scale
+                return float(obj_func(theta, eval_gradient) * scale)
 
             opt_res = optimize.minimize(
                 scaled_obj_func,
@@ -295,7 +295,8 @@ class DiffusionGPR(GaussianProcessRegressor):
             return opt_res.x, opt_res.fun
 
         if callable(self.optimizer):
-            return self.optimizer(obj_func, initial_theta, bounds=bounds)
+            result: tuple[float, float] = self.optimizer(obj_func, initial_theta, bounds=bounds)
+            return result
 
         raise ValueError(UNKNOWN_OPTIMIZER_ERROR_MSG.format(optimizer=self.optimizer))
 
